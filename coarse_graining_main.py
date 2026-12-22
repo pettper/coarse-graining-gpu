@@ -25,6 +25,7 @@ from .src.coarse_graining_constants import (
     P_VEL_KEY,
 )
 from .src.coarse_graining_jax import coarseGrainingFields as cg_fields_jax
+from .src.coarse_graining_warp import CoarseGrainingWarp
 
 
 class GPUBackend(Enum):
@@ -174,7 +175,6 @@ class CoarseGrainingMain:
         assert isinstance(backend, GPUBackend)
         self.backend = backend
         if self.backend == GPUBackend.WARP:
-            from .src.coarse_graining_warp import CoarseGrainingWarp
             self._warp_cg = CoarseGrainingWarp() if self._warp_cg is None else self._warp_cg
             self.coarseGrainingFields = lambda gp, gridlimits, args, batch_size: self._warp_cg.coarseGrainingFields(gp, args)
         elif self.backend == GPUBackend.JAX:
