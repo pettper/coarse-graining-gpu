@@ -98,7 +98,7 @@ class CoarseGrainingMain:
         # To handle adaptive buffer sizes
         self.particle_buffer_size = self.STANDARD_PARTICLE_BUFFER_SIZE
         self.contact_buffer_size = self.STANDARD_PARTICLE_BUFFER_SIZE
-        if self.debug_prints_on:
+        if self.debug_prints_on and self.backend == GPUBackend.JAX:
             print(f"Particle buffer size: {self.particle_buffer_size}")
             print(f"Contact buffer size: {self.contact_buffer_size}")
 
